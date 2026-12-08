@@ -15,7 +15,9 @@ const State = {
   currentPoemIdx: -1,     // 当前查看的古诗
   filteredGrade: 0,       // 0=全部年级
   mode: 'story',          // story | poem
-  speaking: false         // 是否正在朗读古诗
+  currentType: 'story',   // 当前播放类型: story | poem
+  currentList: [],        // 当前播放列表(故事或古诗的过滤结果)
+  currentPos: 0           // 当前项在 currentList 中的位置
 };
 
 // ---------- DOM ----------
@@ -114,25 +116,57 @@ function setFeatured(idx) {
   $('featured').style.background = `linear-gradient(135deg, ${shadeColor(s.color,10)}, ${shadeColor(s.color,-15)})`;
 }
 
-// ---------- 播放控制 ----------
-function playStory(idx, openPlayer = false) {
-  State.currentIndex = idx;
-  const s = State.stories[idx];
-  audio.src = 'audio/' + s.id + '.mp3';
+// ---------- 播放控制(统一引擎: 故事 + 古诗讲解) ----------
+// 取当前类型对应的播放列表
+function getPlayList(type) {
+  if (type === 'poem') {
+    return State.filteredGrade === 0
+      ? State.poems
+      : State.poems.filter(p => p.grade === State.filteredGrade);
+  }
+  return State.filteredCat === '全部'
+    ? State.stories
+    : State.stories.filter(s => s.category === State.filteredCat);
+}
+
+// 统一播放入口: type='story'|'poem', pos 为该类型列表中的位置
+function playAt(type, pos, openPlayer = false) {
+  const list = getPlayList(type);
+  if (!list.length) return;
+  pos = (pos + list.length) % list.length;
+  State.currentType = type;
+  State.currentList = list;
+  State.currentPos = pos;
+  const item = list[pos];
+  if (type === 'poem') State.currentPoemIdx = State.poems.indexOf(item);
+
+  audio.src = type === 'poem'
+    ? 'audio/poem-' + item.id + '.mp3'
+    : 'audio/' + item.id + '.mp3';
   audio.playbackRate = State.speed;
   audio.play().then(() => {
     State.isPlaying = true;
     updatePlayerUI();
     renderStoryList();
+    renderPoemList();
     $('miniPlayer').classList.add('show');
     if (openPlayer) openPlayerSheet();
     startSleepTimer();
   }).catch(e => console.log('播放失败', e));
 }
 
+// 兼容旧调用: 播放故事
+function playStory(idx, openPlayer = false) {
+  // idx 是 State.stories 中的绝对索引, 换算到当前过滤列表中的位置
+  const list = getPlayList('story');
+  const item = State.stories[idx];
+  const pos = list.indexOf(item);
+  playAt('story', pos < 0 ? 0 : pos, openPlayer);
+}
+
 function togglePlay() {
   if (!audio.src) {
-    playStory(State.currentIndex);
+    playAt(State.currentType, State.currentPos);
     return;
   }
   if (State.isPlaying) {
@@ -146,13 +180,14 @@ function togglePlay() {
   }
   updatePlayerUI();
   renderStoryList();
+  renderPoemList();
 }
 
 function nextStory() {
-  playStory((State.currentIndex + 1) % State.stories.length);
+  playAt(State.currentType, State.currentPos + 1);
 }
 function prevStory() {
-  playStory((State.currentIndex - 1 + State.stories.length) % State.stories.length);
+  playAt(State.currentType, State.currentPos - 1);
 }
 function seek(seconds) {
   audio.currentTime = Math.max(0, Math.min(audio.duration || 0, audio.currentTime + seconds));
@@ -168,23 +203,35 @@ function closePlayerSheet() {
 }
 
 function updatePlayerUI() {
-  const s = State.stories[State.currentIndex];
-  if (!s) return;
+  const item = State.currentList[State.currentPos];
+  if (!item) return;
+  const isPoem = State.currentType === 'poem';
+  const meta = isPoem
+    ? `${item.grade}年级必背 · ${item.author} · 故事讲解`
+    : `${item.category} · ${item.duration}`;
   // 全屏播放器
-  $('playerCover').textContent = s.emoji;
-  $('playerCover').style.background = `linear-gradient(145deg, ${s.color}, ${shadeColor(s.color,-25)})`;
-  $('playerTitle').textContent = s.title;
-  $('playerCat').textContent = `${s.category} · ${s.duration}`;
+  $('playerCover').textContent = item.emoji;
+  $('playerCover').style.background = `linear-gradient(145deg, ${item.color}, ${shadeColor(item.color,-25)})`;
+  $('playerTitle').textContent = item.title;
+  $('playerCat').textContent = meta;
   // 迷你播放条
-  $('miniCover').textContent = s.emoji;
-  $('miniTitle').textContent = s.title;
-  $('miniSub').textContent = State.isPlaying ? '正在播放' : '已暂停';
+  $('miniCover').textContent = item.emoji;
+  $('miniTitle').textContent = item.title;
+  $('miniSub').textContent = State.isPlaying ? (isPoem ? '正在讲解' : '正在播放') : '已暂停';
   // 播放按钮图标
   const playIcon = State.isPlaying
     ? '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>'
     : '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
   $('mainPlayBtn').innerHTML = playIcon;
   $('miniPlayBtn').innerHTML = playIcon;
+  // 锁屏播放信息
+  if ('mediaSession' in navigator && 'MediaMetadata' in window) {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: item.title,
+      artist: isPoem ? (item.author + ' · 古诗讲解') : '心心的睡前故事书',
+      album: isPoem ? '古诗词' : (item.category || '睡前故事')
+    });
+  }
 }
 
 function updateProgress() {
@@ -213,6 +260,8 @@ function setupAudioEvents() {
       State.isPlaying = false;
       updatePlayerUI();
       renderStoryList();
+      renderPoemList();
+      updateSpeakBtn();
       setSleep(0);
     } else if (State.loopMode === 1) {
       // 单曲循环: 从头再播当前故事
@@ -290,7 +339,6 @@ function switchMode(mode) {
   });
   $('storyView').classList.toggle('hidden', mode !== 'story');
   $('poemView').classList.toggle('hidden', mode !== 'poem');
-  if (mode !== 'poem') stopSpeaking();
 }
 
 function renderPoemList() {
@@ -299,19 +347,37 @@ function renderPoemList() {
   const filtered = State.filteredGrade === 0
     ? State.poems
     : State.poems.filter(p => p.grade === State.filteredGrade);
-  filtered.forEach(p => {
+  filtered.forEach((p, pos) => {
     const idx = State.poems.indexOf(p);
+    const isCurrent = State.currentType === 'poem' && State.currentPos === pos;
     const card = document.createElement('div');
-    card.className = 'poem-card';
+    card.className = 'poem-card' + (isCurrent && State.isPlaying ? ' playing' : '');
     card.innerHTML = `
       <div class="poem-cover" style="background:linear-gradient(135deg, ${p.color}, ${shadeColor(p.color,-25)})">${p.emoji}</div>
-      <div class="poem-card-meta">
+      <div class="poem-card-meta" data-act="play">
         <h4>${p.title}<span class="grade-dot">${p.grade}年级</span></h4>
-        <p>${p.dynasty} · ${p.author}</p>
+        <p>${p.dynasty} · ${p.author} · 约${p.audioDuration ? Math.round(p.audioDuration/60) : 2}分钟讲解</p>
       </div>
-      <span class="poem-card-arrow">›</span>
+      <button class="poem-detail-btn" data-act="detail" aria-label="查看解析">解析</button>
+      <span class="poem-card-play">${(isCurrent && State.isPlaying)
+        ? '<div class="playing-bars"><i></i><i></i><i></i></div>'
+        : '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'}</span>
     `;
-    card.addEventListener('click', () => openPoemSheet(idx));
+    // 点主体: 播放讲解(像故事一样)
+    card.querySelector('[data-act="play"]').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (isCurrent && State.isPlaying) {
+        // 当前正在播, 打开全屏播放器
+        openPlayerSheet();
+      } else {
+        playAt('poem', pos, true);
+      }
+    });
+    // 点"解析": 打开详情看原文/注释/译文/赏析
+    card.querySelector('[data-act="detail"]').addEventListener('click', (e) => {
+      e.stopPropagation();
+      openPoemSheet(idx);
+    });
     list.appendChild(card);
   });
 }
@@ -331,57 +397,49 @@ function openPoemSheet(idx) {
   $('poemTranslation').textContent = p.translation;
   $('poemAnalysis').textContent = p.analysis;
   $('poemScroll').scrollTop = 0;
-  resetSpeakBtn();
+  updateSpeakBtn();
   $('poemSheet').classList.add('open');
 }
 
 function closePoemSheet() {
-  stopSpeaking();
   $('poemSheet').classList.remove('open');
 }
 
-function resetSpeakBtn() {
-  $('poemSpeak').classList.remove('speaking');
-  $('poemSpeakLabel').textContent = '听朗读';
+// 根据当前播放状态更新古诗详情里的"听讲解"按钮
+function updateSpeakBtn() {
+  const isThisPoem = State.currentType === 'poem'
+    && State.currentList[State.currentPos]
+    && State.currentList[State.currentPos].id === State.poems[State.currentPoemIdx].id;
+  const playing = isThisPoem && State.isPlaying;
+  $('poemSpeak').classList.toggle('speaking', playing);
+  $('poemSpeakLabel').textContent = playing ? '暂停讲解' : '听故事讲解';
+  const cur = State.poems[State.currentPoemIdx];
+  const durHint = cur && cur.audioDuration
+    ? '约 ' + Math.round(cur.audioDuration / 60) + ' 分钟，把这首诗讲成小故事'
+    : '约 2 分钟，把这首诗讲成小故事';
+  $('poemSpeakHint').textContent = isThisPoem
+    ? (playing ? '正在播放，可在下方播放器控制' : '已暂停')
+    : durHint;
 }
 
-function stopSpeaking() {
-  State.speaking = false;
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-  resetSpeakBtn();
-}
-
-function speakPoem() {
+// 播放/暂停当前古诗讲解
+function togglePoemSpeak() {
   const p = State.poems[State.currentPoemIdx];
   if (!p) return;
-  if (State.speaking) { stopSpeaking(); return; }
-  if (!('speechSynthesis' in window)) {
-    $('poemSpeakLabel').textContent = '当前环境不支持朗读';
+  const isThisPoem = State.currentType === 'poem'
+    && State.currentList[State.currentPos]
+    && State.currentList[State.currentPos].id === p.id;
+  if (isThisPoem) {
+    // 同一首诗: 切换播放/暂停
+    togglePlay();
+    updateSpeakBtn();
     return;
   }
-  // 朗读时暂停正在播放的故事
-  if (State.isPlaying) {
-    audio.pause();
-    State.isPlaying = false;
-    updatePlayerUI();
-    renderStoryList();
-  }
-  window.speechSynthesis.cancel();
-  const text = p.title + '。' + p.dynasty + '代，' + p.author + '。' + p.lines.join('');
-  const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = 'zh-CN';
-  utter.rate = 0.78;
-  utter.onend = () => { if (State.speaking) resetSpeakBtn(); };
-  utter.onerror = () => {
-    if (State.speaking) {
-      resetSpeakBtn();
-      $('poemSpeakLabel').textContent = '朗读失败，请重试';
-    }
-  };
-  window.speechSynthesis.speak(utter);
-  State.speaking = true;
-  $('poemSpeak').classList.add('speaking');
-  $('poemSpeakLabel').textContent = '停止朗读';
+  // 播放这首诗(在当前年级过滤列表中的位置)
+  const list = getPlayList('poem');
+  const pos = list.indexOf(p);
+  playAt('poem', pos < 0 ? 0 : pos, true);
+  closePoemSheet();
 }
 
 // ---------- 控件绑定 ----------
@@ -411,7 +469,7 @@ function setupControls() {
   });
   $('poemClose').addEventListener('click', closePoemSheet);
   $('poemBackdrop').addEventListener('click', closePoemSheet);
-  $('poemSpeak').addEventListener('click', speakPoem);
+  $('poemSpeak').addEventListener('click', togglePoemSpeak);
 
   $('featuredPlay').addEventListener('click', () => playStory(0, true));
   $('miniPlayBtn').addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
