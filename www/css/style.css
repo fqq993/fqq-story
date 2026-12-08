@@ -463,3 +463,18 @@ body {
   display: flex; align-items: center; justify-content: center;
 }
 .poem-card-play svg { width: 14px; height: 14px; fill: var(--accent); }
+
+/* ============ 双语 ============ */
+.topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.lang-btn {
+  height: 42px; min-width: 48px; padding: 0 12px;
+  border-radius: 21px; border: 1px solid rgba(245,200,107,0.35);
+  background: rgba(245,200,107,0.1); color: var(--accent);
+  font-size: 13px; font-weight: 700; letter-spacing: 0.5px;
+  cursor: pointer; transition: background 0.2s;
+}
+.lang-btn:active { background: rgba(245,200,107,0.25); }
+/* 英文模式: 品牌名允许缩小, 不换行 */
+html[lang="en"] .brand h1 { white-space: normal; font-size: 18px; line-height: 1.15; letter-spacing: 0; }
+html[lang="en"] .brand p { font-size: 10px; }
+html[lang="en"] .mode-btn { font-size: 13px; }

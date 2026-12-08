@@ -1,0 +1,859 @@
+{
+  "poems": [
+    {
+      "id": "jingyesi",
+      "title": "Quiet Night Thoughts",
+      "author": "Li Bai",
+      "dynasty": "Tang",
+      "grade": 1,
+      "emoji": "🌕",
+      "color": "#6C7BB0",
+      "lines": [
+        "Moonlight shines before my bed,",
+        "I wonder if it is frost upon the ground.",
+        "I raise my head to gaze at the bright moon,",
+        "Then lower it, thinking of my hometown."
+      ],
+      "notes": [
+        {
+          "word": "wonder",
+          "meaning": "to suppose or guess"
+        },
+        {
+          "word": "raise",
+          "meaning": "to lift up"
+        },
+        {
+          "word": "hometown",
+          "meaning": "the place where one's family lives"
+        }
+      ],
+      "translation": "Bright moonlight falls before the bed, like a layer of white frost on the ground. I look up at the bright moon, then look down and think of my faraway home.",
+      "analysis": "Li Bai lived alone in a strange city. At night, seeing the moon, he thought of his home. He compared moonlight to frost — white, bright, and a little cool. The two little actions, raising and lowering his head, show his longing perfectly. Just twenty words, yet everyone knows it by heart. It is the most famous poem in all of Tang poetry.",
+      "audioDuration": 141
+    },
+    {
+      "id": "yonge",
+      "title": "Singing of the Goose",
+      "author": "Luo Binwang",
+      "dynasty": "Tang",
+      "grade": 1,
+      "emoji": "🦢",
+      "color": "#7BA88C",
+      "lines": [
+        "Goose, goose, goose,",
+        "It bends its neck and sings to the sky.",
+        "White feathers float on green water,",
+        "Red feet paddle the clear ripples."
+      ],
+      "notes": [
+        {
+          "word": "bend",
+          "meaning": "to curve"
+        },
+        {
+          "word": "sing",
+          "meaning": "here, the goose's cry"
+        },
+        {
+          "word": "paddle",
+          "meaning": "to move through water with the feet"
+        }
+      ],
+      "translation": "Goose, goose, goose! It bends its neck and sings to the sky. White feathers float on the green water, and red feet paddle the clear ripples.",
+      "analysis": "Luo Binwang wrote this poem when he was only seven! The little poet saw a white goose in a pond and was fascinated. The poem is full of color — white feathers, green water, red feet, clear waves — and full of sound, too, with the cry of 'goose, goose, goose.' The picture is so bright and lively, the great goose seems alive on the page.",
+      "audioDuration": 143
+    },
+    {
+      "id": "chunxiao",
+      "title": "Spring Dawn",
+      "author": "Meng Haoran",
+      "dynasty": "Tang",
+      "grade": 1,
+      "emoji": "🌸",
+      "color": "#8FBF9F",
+      "lines": [
+        "Sleeping in spring, I wake not till dawn;",
+        "Everywhere I hear the birds singing.",
+        "All night I heard the wind and rain;",
+        "How many flowers have fallen, who can tell?"
+      ],
+      "notes": [
+        {
+          "word": "dawn",
+          "meaning": "daybreak"
+        },
+        {
+          "word": "hear",
+          "meaning": "to listen to a sound"
+        },
+        {
+          "word": "fall",
+          "meaning": "to drop down"
+        }
+      ],
+      "translation": "In spring I sleep so soundly that dawn comes before I know it, and everywhere I hear birds singing. Remembering the wind and rain last night, I wonder how many flowers have been knocked down.",
+      "analysis": "Waking on a spring morning, the poet first hears the birds, then thinks of last night's wind and rain, and worries that the flowers have fallen. He does not describe the spring scene directly. Instead he writes what he hears and thinks after waking, so we feel the beauty of spring and a gentle love for the flowers.",
+      "audioDuration": 141
+    },
+    {
+      "id": "hua",
+      "title": "A Painting",
+      "author": "Wang Wei",
+      "dynasty": "Tang",
+      "grade": 1,
+      "emoji": "🖼️",
+      "color": "#5B8C9E",
+      "lines": [
+        "Viewed from afar, the hills have color;",
+        "Approached, the water makes no sound.",
+        "Though spring is gone, the flowers remain;",
+        "Though people come, the birds do not fly off."
+      ],
+      "notes": [
+        {
+          "word": "color",
+          "meaning": "red, blue, green, and so on"
+        },
+        {
+          "word": "remain",
+          "meaning": "to stay"
+        }
+      ],
+      "translation": "From far away, the hills show their color; come close, and the flowing water has no sound. Spring has passed, yet the flowers are still blooming; people approach, yet the birds do not fly away in fear.",
+      "analysis": "This poem is like a riddle, and the answer is 'a painting.' Real hills have color and real water has sound, but in a painting the hills have color while the water is silent. Real flowers wither and birds fly off, but in a painting the flowers never fade and the birds never leave. In four short lines, Wang Wei captures exactly what makes a painting a painting — clever indeed.",
+      "audioDuration": 142
+    },
+    {
+      "id": "minnong2",
+      "title": "Sympathy for the Farmers, No. 2",
+      "author": "Li Shen",
+      "dynasty": "Tang",
+      "grade": 1,
+      "emoji": "🌾",
+      "color": "#C49A5E",
+      "lines": [
+        "They hoe the fields at high noon,",
+        "Sweat dripping into the soil beneath the grain.",
+        "Who knows that the food upon our plates,",
+        "Every single grain, is born of hard labor?"
+      ],
+      "notes": [
+        {
+          "word": "hoe",
+          "meaning": "to dig and loosen the soil"
+        },
+        {
+          "word": "every single",
+          "meaning": "each one"
+        },
+        {
+          "word": "hard labor",
+          "meaning": "very hard work"
+        }
+      ],
+      "translation": "The farmers work in the fields under the blazing noon sun, and their sweat drips into the soil beneath the young plants. Who knows that the rice in our bowls, every single grain, comes from such hard work?",
+      "analysis": "This poem tells us how hard it is to grow food. The farmers toil beneath the scorching sun, their sweat falling into the earth, and only then does the rice in our bowls appear. So we must treasure our food and never waste a single grain.",
+      "audioDuration": 142
+    },
+    {
+      "id": "gulangyue",
+      "title": "The Moon in Childhood",
+      "author": "Li Bai",
+      "dynasty": "Tang",
+      "grade": 1,
+      "emoji": "🌙",
+      "color": "#6C7BB0",
+      "lines": [
+        "As a child I did not know the moon,",
+        "I called it a plate of white jade.",
+        "Then I thought it a mirror from the fairy realm,",
+        "Flying high among the blue clouds."
+      ],
+      "notes": [
+        {
+          "word": "jade",
+          "meaning": "a precious green or white stone"
+        },
+        {
+          "word": "fairy realm",
+          "meaning": "the magical home of immortals"
+        },
+        {
+          "word": "mirror",
+          "meaning": "a looking glass"
+        }
+      ],
+      "translation": "When I was little I did not recognize the moon, so I called it a white jade plate. Then I wondered if it were a fairy's mirror, flying above the blue clouds.",
+      "analysis": "As a child, Li Bai imagined the moon as a plate of white jade or a fairy's mirror. What wonderful imagination! This poem shows the innocence of a child's mind. After reading it, you might ask yourself: what did you think the moon was when you were small?",
+      "audioDuration": 131
+    },
+    {
+      "id": "cunju",
+      "title": "Life in the Village",
+      "author": "Gao Ding",
+      "dynasty": "Qing",
+      "grade": 1,
+      "emoji": "🪁",
+      "color": "#7BA88C",
+      "lines": [
+        "In February, grass grows and orioles fly;",
+        "Willows brush the bank, drunk on spring mist.",
+        "The children come home early from school,",
+        "And hurry to fly their kites in the east wind."
+      ],
+      "notes": [
+        {
+          "word": "oriole",
+          "meaning": "a small yellow songbird"
+        },
+        {
+          "word": "brush",
+          "meaning": "to touch lightly while passing"
+        },
+        {
+          "word": "kite",
+          "meaning": "a toy that flies in the wind"
+        }
+      ],
+      "translation": "In the second month, grass grows and orioles fly; willow branches gently brush the riverbank, as if drunk on the spring mist. The children return early from school and hasten to fly their paper kites in the east wind.",
+      "analysis": "This poem shows the joy of children flying kites in spring. The first two lines paint the scene — green grass, orioles, and willows; the last two show the children — out early from school, flying kites. As you read, you can almost see the kites dancing in the sky and the children running below.",
+      "audioDuration": 141
+    },
+    {
+      "id": "xiaochi",
+      "title": "The Little Pond",
+      "author": "Yang Wanli",
+      "dynasty": "Song",
+      "grade": 1,
+      "emoji": "🪷",
+      "color": "#5FA8A0",
+      "lines": [
+        "The spring mouth flows silently, sparing its tiny stream;",
+        "The tree shade loves the soft, clear water.",
+        "The little lotus just shows its pointed tip,",
+        "When already a dragonfly stands on top."
+      ],
+      "notes": [
+        {
+          "word": "spare",
+          "meaning": "to be careful with, not waste"
+        },
+        {
+          "word": "shade",
+          "meaning": "shadow from the sun"
+        },
+        {
+          "word": "dragonfly",
+          "meaning": "a small insect with long wings"
+        }
+      ],
+      "translation": "The spring trickles out quietly, as if reluctant to spend its little stream; the tree's shade falls on the water, loving the soft, sunny scene. The tiny lotus has only just shown its pointed tip when a dragonfly is already standing on it.",
+      "analysis": "This poem describes a small pond in fine detail. The loveliest part is the last two lines: the lotus has barely appeared when a dragonfly alights upon it. The poet caught that one fleeting moment, and the picture is both adorable and full of life.",
+      "audioDuration": 135
+    },
+    {
+      "id": "jiangnan",
+      "title": "Jiangnan",
+      "author": "Yuefu Folk Song",
+      "dynasty": "Han",
+      "grade": 1,
+      "emoji": "🐟",
+      "color": "#5FA8A0",
+      "lines": [
+        "In Jiangnan we may gather lotus roots,",
+        "How lush the lotus leaves grow!",
+        "The fish play among the lotus leaves.",
+        "They play to the east of the leaves,",
+        "They play to the west of the leaves,",
+        "They play to the south of the leaves,",
+        "They play to the north of the leaves."
+      ],
+      "notes": [
+        {
+          "word": "lush",
+          "meaning": "growing thick and green"
+        },
+        {
+          "word": "play",
+          "meaning": "to frolic or frolic about"
+        }
+      ],
+      "translation": "In Jiangnan it is again the season for gathering lotus, and the lotus leaves grow so lush. The fish dart and play among the leaves — now to the east, now to the west, now to the south, now to the north.",
+      "analysis": "What makes this poem special is its repetition. Four directions describe the fish darting about, and it reads just like a song. As you read, you can almost see the little fish darting in and out beneath the leaves, so full of joy.",
+      "audioDuration": 132
+    },
+    {
+      "id": "yongliu",
+      "title": "Singing of the Willow",
+      "author": "He Zhizhang",
+      "dynasty": "Tang",
+      "grade": 2,
+      "emoji": "🌿",
+      "color": "#7BA88C",
+      "lines": [
+        "A tall willow, dressed in green jade,",
+        "A thousand hanging boughs like green silk ribbons.",
+        "Who has cut out these slender leaves?",
+        "The spring wind of February is a pair of scissors."
+      ],
+      "notes": [
+        {
+          "word": "bough",
+          "meaning": "a tree branch"
+        },
+        {
+          "word": "slender",
+          "meaning": "thin and graceful"
+        },
+        {
+          "word": "scissors",
+          "meaning": "a tool for cutting"
+        }
+      ],
+      "translation": "The tall willow looks as if dressed in green jade, with thousands of hanging branches like green silk ribbons. Who has trimmed these delicate little leaves? Why, the spring wind of February is like a pair of scissors.",
+      "analysis": "The poet compares the willow to a dressed-up beauty, its branches to green ribbons, and finally the spring wind to a pair of scissors that 'cuts out' the fine leaves. That comparison is wonderful — it makes the invisible spring wind something you can almost see.",
+      "audioDuration": 135
+    },
+    {
+      "id": "zengwanglun",
+      "title": "To Wang Lun",
+      "author": "Li Bai",
+      "dynasty": "Tang",
+      "grade": 2,
+      "emoji": "⛵",
+      "color": "#9B7BB5",
+      "lines": [
+        "I board a boat, about to depart,",
+        "When suddenly I hear singing and footsteps on the shore.",
+        "The Peach Blossom Pool may be a thousand feet deep,",
+        "But not as deep as Wang Lun's love for me."
+      ],
+      "notes": [
+        {
+          "word": "depart",
+          "meaning": "to leave"
+        },
+        {
+          "word": "shore",
+          "meaning": "the land beside water"
+        },
+        {
+          "word": "as deep as",
+          "meaning": "equally deep"
+        }
+      ],
+      "translation": "I have just stepped onto the boat, about to leave, when suddenly I hear someone singing and stamping on the shore. However deep the Peach Blossom Pool may be, it cannot match the depth of Wang Lun's friendship for me.",
+      "analysis": "This is a poem Li Bai wrote to his good friend Wang Lun. The friend came to see him off, walking and singing as he went, and Li Bai was so moved that he said even the deepest pool could not match their friendship. The poem shows how precious a true friend's love can be.",
+      "audioDuration": 136
+    },
+    {
+      "id": "wanglushan",
+      "title": "Viewing the Waterfall at Mount Lu",
+      "author": "Li Bai",
+      "dynasty": "Tang",
+      "grade": 2,
+      "emoji": "🏞️",
+      "color": "#5A8BA8",
+      "lines": [
+        "Sunlight makes purple mist rise from the Incense Burner Peak;",
+        "Far off, the waterfall hangs like a white ribbon before the cliffs.",
+        "The rushing water falls straight down three thousand feet,",
+        "I wonder if it is the Milky Way tumbling from the ninth heaven."
+      ],
+      "notes": [
+        {
+          "word": "mist",
+          "meaning": "thin cloud or vapor"
+        },
+        {
+          "word": "cliff",
+          "meaning": "a steep rock face"
+        },
+        {
+          "word": "Milky Way",
+          "meaning": "the band of stars in the night sky"
+        }
+      ],
+      "translation": "Sunlight falls on the Incense Burner Peak and purple mist rises. From far away, the waterfall seems to hang like a great white silk before the mountain. The water rushes straight down, as if three thousand feet long, and I cannot help wondering whether the Milky Way is falling from the highest heaven.",
+      "analysis": "Li Bai's imagination is boundless! He compares the waterfall to a white cloth hung before the mountain, and then to the Milky Way pouring down from the sky. 'Three thousand feet' is not literally true, but when you read it, the waterfall feels magnificent indeed.",
+      "audioDuration": 128
+    },
+    {
+      "id": "shanxing",
+      "title": "Walking in the Mountains",
+      "author": "Du Mu",
+      "dynasty": "Tang",
+      "grade": 2,
+      "emoji": "🍁",
+      "color": "#C0786B",
+      "lines": [
+        "Far up the cold mountain, a stone path winds;",
+        "Where white clouds rise, a few homes are seen.",
+        "I stop my carriage, for I love this autumn dusk,",
+        "When frost-touched leaves are redder than spring flowers."
+      ],
+      "notes": [
+        {
+          "word": "wind",
+          "meaning": "to twist and turn"
+        },
+        {
+          "word": "dusk",
+          "meaning": "evening"
+        },
+        {
+          "word": "frost",
+          "meaning": "white ice crystals on cold mornings"
+        }
+      ],
+      "translation": "Along a winding stone path I climb the mountain in late autumn; where white clouds rise, a few houses can dimly be seen. I stop my carriage because I love the maple woods at evening — the frost-touched leaves are redder than the flowers of spring.",
+      "analysis": "This poem paints an autumn mountain scene. The most famous line is the last: 'frost-touched leaves are redder than spring flowers.' Autumn often feels sad and bare, but in Du Mu's poem the maple leaves are brighter and redder than spring blossoms, making autumn feel more alive than spring.",
+      "audioDuration": 131
+    },
+    {
+      "id": "zengliujingwen",
+      "title": "To Liu Jingwen",
+      "author": "Su Shi",
+      "dynasty": "Song",
+      "grade": 2,
+      "emoji": "🍊",
+      "color": "#C49A5E",
+      "lines": [
+        "The lotus is gone, no more umbrella leaves to hold the rain;",
+        "The chrysanthemum has faded, yet its branches brave the frost.",
+        "Remember this: the finest scene of all the year,",
+        "Is when the oranges are golden and the green tangerines."
+      ],
+      "notes": [
+        {
+          "word": "brave",
+          "meaning": "to face without fear"
+        },
+        {
+          "word": "finest",
+          "meaning": "best"
+        },
+        {
+          "word": "tangerine",
+          "meaning": "a small orange-like fruit"
+        }
+      ],
+      "translation": "The lotus flowers have withered, and even their umbrella-like leaves are gone; the chrysanthemums have faded, yet their branches still stand against the frost. The best scene of the whole year is the early winter, when the oranges turn golden and the tangerines are still green.",
+      "analysis": "Su Shi tells his friend: do not think winter has no beautiful scenery. Early winter, with golden oranges and green tangerines, is the best time of year. The poem encourages us to see the good in every season and every time of life, and to stay cheerful.",
+      "audioDuration": 139
+    },
+    {
+      "id": "huixiang",
+      "title": "A Homecoming, Written at Random",
+      "author": "He Zhizhang",
+      "dynasty": "Tang",
+      "grade": 2,
+      "emoji": "🏡",
+      "color": "#9B7BB5",
+      "lines": [
+        "I left home young and return old;",
+        "My accent unchanged, but my temples gray.",
+        "The children see me and do not know me,",
+        "They laugh and ask: Where did you come from, guest?"
+      ],
+      "notes": [
+        {
+          "word": "accent",
+          "meaning": "the way one's voice sounds when speaking"
+        },
+        {
+          "word": "temples",
+          "meaning": "the sides of the head near the ears"
+        },
+        {
+          "word": "guest",
+          "meaning": "a visitor"
+        }
+      ],
+      "translation": "I left my home when young and return only in old age. My local accent has not changed, but my hair has turned gray and thin. The village children see me and do not recognize me; they laugh and ask, 'Where have you come from, honored guest?'",
+      "analysis": "He Zhizhang returned to his hometown in his eighties and was mistaken for a stranger by the village children. Ending with the children's innocent question makes the poem both funny and a little sad — he had been away so long. It captures the mixed feelings of every traveler coming home.",
+      "audioDuration": 138
+    },
+    {
+      "id": "xiaohe",
+      "title": "Leaving the Jingci Temple at Dawn, Seeing Off Lin Zifang",
+      "author": "Yang Wanli",
+      "dynasty": "Song",
+      "grade": 2,
+      "emoji": "🌺",
+      "color": "#5FA8A0",
+      "lines": [
+        "After all, it is the West Lake in June,",
+        "A scene unlike any other season.",
+        "Lotus leaves stretch to the sky, an endless green;",
+        "Lotus flowers in the sun, a red beyond compare."
+      ],
+      "notes": [
+        {
+          "word": "endless",
+          "meaning": "with no end"
+        },
+        {
+          "word": "beyond compare",
+          "meaning": "more beautiful than anything else"
+        }
+      ],
+      "translation": "Truly, this is the West Lake in the sixth month, its beauty unlike any other season. The lotus leaves stretch right to the horizon, an endless sea of green; the lotus flowers, lit by the sun, glow a specially brilliant red.",
+      "analysis": "This poem shows the lotus flowers of the West Lake in summer. 'Endless green leaves reaching the sky, lotus flowers red in the sun' — the contrast of green and red, the vast leaves and the sunlit blossoms, makes the colors dazzling. It is a famous line about lotuses for a thousand years.",
+      "audioDuration": 137
+    },
+    {
+      "id": "jueju-huangli",
+      "title": "Quatrain: Two Orioles Sing",
+      "author": "Du Fu",
+      "dynasty": "Tang",
+      "grade": 2,
+      "emoji": "🐦",
+      "color": "#7BA88C",
+      "lines": [
+        "Two golden orioles sing among the green willows,",
+        "A line of white egrets rises into the blue sky.",
+        "My window holds the snow of a thousand autumns on western peaks;",
+        "My gate moors ships that have journeyed ten thousand miles to Wu."
+      ],
+      "notes": [
+        {
+          "word": "egret",
+          "meaning": "a tall white water bird"
+        },
+        {
+          "word": "moor",
+          "meaning": "to tie up a boat"
+        },
+        {
+          "word": "journey",
+          "meaning": "a long trip"
+        }
+      ],
+      "translation": "Two golden orioles sing in the green willow branches; a line of white egrets flies up into the blue sky. Through my window I see the snow that never melts on the western ridge, and at my gate are moored great ships bound for the distant land of Wu.",
+      "analysis": "Du Fu's poem is like four pictures — orioles near by, egrets far off, snowy mountains beyond the window, ships before the gate. There is sound and color, near and far. 'A thousand autumns' and 'ten thousand miles' stretch both time and space wide open.",
+      "audioDuration": 137
+    },
+    {
+      "id": "minnong1",
+      "title": "Sympathy for the Farmers, No. 1",
+      "author": "Li Shen",
+      "dynasty": "Tang",
+      "grade": 2,
+      "emoji": "🌱",
+      "color": "#C49A5E",
+      "lines": [
+        "In spring one seed is sown,",
+        "In autumn ten thousand grains are reaped.",
+        "Throughout the land no field lies fallow,",
+        "Yet still the farmers starve."
+      ],
+      "notes": [
+        {
+          "word": "sow",
+          "meaning": "to plant seeds"
+        },
+        {
+          "word": "reap",
+          "meaning": "to harvest"
+        },
+        {
+          "word": "fallow",
+          "meaning": "not planted, left empty"
+        }
+      ],
+      "translation": "In spring a farmer plants a single seed; in autumn he harvests thousands of grains. No field in all the land lies idle, and yet the farmers still go hungry.",
+      "analysis": "This poem goes a step deeper than 'hoeing at noon.' The farmers work so hard and grow so much grain, yet they themselves cannot eat their fill. The poet speaks up for them, and teaches us to treasure food and care for those who toil so hard.",
+      "audioDuration": 140
+    },
+    {
+      "id": "yeshusuo",
+      "title": "Night Thoughts on the Road",
+      "author": "Ye Shaoweng",
+      "dynasty": "Song",
+      "grade": 3,
+      "emoji": "🏮",
+      "color": "#C0786B",
+      "lines": [
+        "The wind rustles the plane-tree leaves, bringing cold;",
+        "On the river, autumn wind stirs a traveler's longing.",
+        "I know some children must be hunting crickets,",
+        "For deep in the night, a lamp glows by the fence."
+      ],
+      "notes": [
+        {
+          "word": "rustle",
+          "meaning": "to make a soft, dry sound"
+        },
+        {
+          "word": "longing",
+          "meaning": "missing someone far away"
+        },
+        {
+          "word": "fence",
+          "meaning": "a wall of wood or wire around a yard"
+        }
+      ],
+      "translation": "The wind rustles through the plane-tree leaves, bringing a chill; on the river, the autumn wind awakens a traveler's homesickness. I know there must be children catching crickets, for late at night a lamp still shines beneath the fence.",
+      "analysis": "The poet is far from home, and the autumn wind makes him miss it deeply. Suddenly he sees a light beneath a distant fence and thinks of children hunting crickets. That warm little lamp softens the poem and brings a bit of comfort to his longing.",
+      "audioDuration": 131
+    },
+    {
+      "id": "wangtianmen",
+      "title": "Viewing Tianmen Mountain",
+      "author": "Li Bai",
+      "dynasty": "Tang",
+      "grade": 3,
+      "emoji": "⛰️",
+      "color": "#5A8BA8",
+      "lines": [
+        "Tianmen is split, the Chu River bursts through;",
+        "Green water flows east, then swirls back here.",
+        "Green mountains on both banks rise face to face,",
+        "A lone sail comes from beside the sun."
+      ],
+      "notes": [
+        {
+          "word": "split",
+          "meaning": "broken apart"
+        },
+        {
+          "word": "swirl",
+          "meaning": "to turn in a circle"
+        },
+        {
+          "word": "lone sail",
+          "meaning": "a single boat"
+        }
+      ],
+      "translation": "Tianmen Mountain is split in two, and the Chu River rushes through the gap; the green water flows east and, reaching here, swirls around. The green hills on either bank rise up facing one another, and a lone sail drifts in from where the sun rises.",
+      "analysis": "Li Bai sailed down the river and looked at Tianmen Mountain. The mountain seemed 'split' by the river, the green hills seemed to 'walk' out to meet him, and a little boat came sailing from the sun. The whole poem is full of power and pictures, bringing the grand Yangtze River to life.",
+      "audioDuration": 129
+    },
+    {
+      "id": "yinhu",
+      "title": "Drinking on the Lake, First Sunny Then Rainy",
+      "author": "Su Shi",
+      "dynasty": "Song",
+      "grade": 3,
+      "emoji": "🌊",
+      "color": "#5A8BA8",
+      "lines": [
+        "The water shimmers, lovely in the sun;",
+        "The hills are hazy in rain — a different wonder.",
+        "I would compare the West Lake to fair Xishi,",
+        "Who looks lovely in light makeup or in rich."
+      ],
+      "notes": [
+        {
+          "word": "shimmer",
+          "meaning": "to shine with flickering light"
+        },
+        {
+          "word": "hazy",
+          "meaning": "misty and unclear"
+        },
+        {
+          "word": "makeup",
+          "meaning": "paint and powder for the face"
+        }
+      ],
+      "translation": "On a sunny day, the West Lake sparkles with shimmering light, lovely beyond words; in the rain, the hills are wrapped in mist, wonderfully strange as well. If I compare the West Lake to the beauty Xishi, then whether in light makeup or rich, she is charming.",
+      "analysis": "The cleverest part of this poem is comparing the West Lake to the beauty Xishi — whether in the 'rich makeup' of sunshine or the 'light makeup' of rain, the lake is beautiful. From then on, the West Lake has also been called the Lake of Xishi.",
+      "audioDuration": 149
+    },
+    {
+      "id": "wangdongting",
+      "title": "Viewing Dongting Lake",
+      "author": "Liu Yuxi",
+      "dynasty": "Tang",
+      "grade": 3,
+      "emoji": "🏞️",
+      "color": "#7A9CC4",
+      "lines": [
+        "Lake light and autumn moonlight blend in harmony;",
+        "No wind stirs the surface, like an unpolished mirror.",
+        "Far off I see the green of hill and lake —",
+        "A silver plate holding a single green snail."
+      ],
+      "notes": [
+        {
+          "word": "harmony",
+          "meaning": "a pleasant, balanced blend"
+        },
+        {
+          "word": "polish",
+          "meaning": "to rub until shiny"
+        },
+        {
+          "word": "snail",
+          "meaning": "a small creature with a spiral shell"
+        }
+      ],
+      "translation": "The light of the lake and the glow of the autumn moon set each other off; with no wind, the surface is like a bronze mirror not yet polished. Seen from afar, the green hills and water of Dongting look like a single green snail resting on a silver plate.",
+      "analysis": "Liu Yuxi compares Dongting Lake to a silver plate and the little Junshan island in its center to a green snail upon it. The comparison is at once grand and delicate, gathering a vast expanse of lake and hills into one exquisite picture. What imagination!",
+      "audioDuration": 145
+    },
+    {
+      "id": "jueju-chiri",
+      "title": "Quatrain: The Sun Is Late",
+      "author": "Du Fu",
+      "dynasty": "Tang",
+      "grade": 3,
+      "emoji": "🦆",
+      "color": "#8FBF9F",
+      "lines": [
+        "The long spring sun makes hills and rivers fair;",
+        "The spring breeze carries the scent of flowers and grass.",
+        "The softened mud — swallows fly to and fro,",
+        "The warm sand — mandarin ducks sleep."
+      ],
+      "notes": [
+        {
+          "word": "scent",
+          "meaning": "a pleasant smell"
+        },
+        {
+          "word": "softened",
+          "meaning": "made soft and wet"
+        },
+        {
+          "word": "mandarin duck",
+          "meaning": "a colorful water bird, often seen in pairs"
+        }
+      ],
+      "translation": "Under the lingering spring sun, the hills and rivers are beautiful; the spring breeze brings the fragrance of flowers and grass. The mud is soft and wet, and swallows fly about gathering it to build nests; the sand is warm, and mandarin ducks sleep peacefully.",
+      "analysis": "This poem captures the warmth of spring. The swallows flying are movement, the mandarin ducks sleeping are stillness — one active, one quiet — and together they show both the comfort and the life of spring. In twenty words you can almost smell the flowers and feel the warmth.",
+      "audioDuration": 144
+    },
+    {
+      "id": "huisheng",
+      "title": "Late Spring Scene on the River, After a Painting by Huichong",
+      "author": "Su Shi",
+      "dynasty": "Song",
+      "grade": 3,
+      "emoji": "🦆",
+      "color": "#8FBF9F",
+      "lines": [
+        "Beyond the bamboo, two or three peach branches bloom;",
+        "The river water warms — the ducks know it first.",
+        "The ground is thick with sedge, reed shoots are short,",
+        "Just when the pufferfish are swimming upriver."
+      ],
+      "notes": [
+        {
+          "word": "sedge",
+          "meaning": "a grassy plant by water"
+        },
+        {
+          "word": "reed shoot",
+          "meaning": "a young reed"
+        },
+        {
+          "word": "pufferfish",
+          "meaning": "a fish that can puff itself up"
+        }
+      ],
+      "translation": "Outside the bamboo grove, two or three peach branches have burst into bloom; the river water has turned warm, and the ducks are the first to feel it. The ground is covered with wild sedge and the reeds have put out short young shoots — just the time when pufferfish swim up the river.",
+      "analysis": "This is a poem written after looking at a painting. 'The ducks know first when the river turns warm' is the most famous line — how delightful that the ducks feel the warmth before anyone else! The last line about pufferfish is Su Shi's own imagination beyond the painting, showing how vividly the painter had captured spring.",
+      "audioDuration": 140
+    },
+    {
+      "id": "yuandan",
+      "title": "New Year's Day",
+      "author": "Wang Anshi",
+      "dynasty": "Song",
+      "grade": 3,
+      "emoji": "🧨",
+      "color": "#C0786B",
+      "lines": [
+        "Amid the crackle of firecrackers, a year slips away;",
+        "The spring wind brings warmth into the tulu wine.",
+        "A thousand gates and ten thousand households in rising sun,",
+        "All replace their old peach charms with new."
+      ],
+      "notes": [
+        {
+          "word": "crackle",
+          "meaning": "a series of short, sharp sounds"
+        },
+        {
+          "word": "slip away",
+          "meaning": "to pass quietly"
+        },
+        {
+          "word": "charm",
+          "meaning": "a written sign hung to ward off evil"
+        }
+      ],
+      "translation": "Amid the popping of firecrackers, the old year passes away; the spring wind brings warmth as people drink their tulu wine. The rising sun shines on a thousand gates and ten thousand homes, and everywhere people replace their old peach-wood charms with new ones.",
+      "analysis": "This poem shows the bustle of the Spring Festival — firecrackers, tulu wine, and new couplets on the doors. Wang Anshi uses it to express the joy of a fresh start, when all things are renewed. It fairly bursts with the happiness of a new year.",
+      "audioDuration": 142
+    },
+    {
+      "id": "qingming",
+      "title": "The Qingming Festival",
+      "author": "Du Mu",
+      "dynasty": "Tang",
+      "grade": 3,
+      "emoji": "☔",
+      "color": "#7A9CC4",
+      "lines": [
+        "On Qingming day, the rain falls thick and fine;",
+        "Travelers on the road are heavy at heart.",
+        "I ask, where can a tavern be found?",
+        "A shepherd boy points far off to Apricot Bloom Village."
+      ],
+      "notes": [
+        {
+          "word": "traveler",
+          "meaning": "a person on a journey"
+        },
+        {
+          "word": "tavern",
+          "meaning": "a small inn serving wine"
+        },
+        {
+          "word": "heavy at heart",
+          "meaning": "sad and downcast"
+        }
+      ],
+      "translation": "At Qingming time, the drizzle falls without end and travelers on the road feel low. May I ask where a wine shop might be? A young shepherd points far away toward Apricot Flower Village.",
+      "analysis": "This poem is like a little story: on a rainy day, a traveler feels gloomy and wants a place to rest, so a shepherd boy points to a distant village. The last line, 'a shepherd boy points far off to Apricot Flower Village,' is so full of picture and feeling that it became a famous line for ages.",
+      "audioDuration": 141
+    },
+    {
+      "id": "jiuyuejiuri",
+      "title": "Remembering My Brothers on the Ninth Day of the Ninth Month",
+      "author": "Wang Wei",
+      "dynasty": "Tang",
+      "grade": 3,
+      "emoji": "🌾",
+      "color": "#C49A5E",
+      "lines": [
+        "Alone in a strange land, a stranger I remain;",
+        "Each festive day, I miss my kin the more.",
+        "I know my brothers climb the height today,",
+        "And wear the dogwood — but one is missing: me."
+      ],
+      "notes": [
+        {
+          "word": "kin",
+          "meaning": "family members"
+        },
+        {
+          "word": "festive",
+          "meaning": "like a holiday"
+        },
+        {
+          "word": "dogwood",
+          "meaning": "a plant worn on the Double Ninth Festival"
+        }
+      ],
+      "translation": "Alone in a foreign place, I am a guest among strangers; whenever a festival comes, I miss my family all the more. I know my brothers are climbing the mountain today, all wearing sprigs of dogwood — except that one person, me, is missing.",
+      "analysis": "Wang Wei wrote this at seventeen. 'On every festival, I miss my loved ones more' became the heartfelt cry of travelers everywhere. Instead of saying directly that he misses his brothers, he says they will notice one person missing among them — and that touching twist makes the poem deeply moving.",
+      "audioDuration": 139
+    }
+  ]
+}
