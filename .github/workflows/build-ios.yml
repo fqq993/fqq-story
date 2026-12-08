@@ -118,16 +118,15 @@ jobs:
           API_KEY_ID: ${{ secrets.API_KEY_ID }}
           ISSUER_ID: ${{ secrets.ISSUER_ID }}
         run: |
-          # 写入 API 密钥
+          # 写入 API 密钥（iTMSTransporter 会在 ~/private_keys 下查找 AuthKey_<ID>.p8）
           mkdir -p ~/private_keys
           echo "$API_KEY_BASE64" | base64 --decode > ~/private_keys/AuthKey_${API_KEY_ID}.p8
-          # 用 xcrun altool 上传（稳定可靠）
-          xcrun altool --upload-app \
-            -f $RUNNER_TEMP/export/App.ipa \
-            -t ios \
-            --apiKey "$API_KEY_ID" \
-            --apiIssuer "$ISSUER_ID" \
-            --verbose
+          # altool 已被苹果废弃，改用现行的 iTMSTransporter 上传
+          xcrun iTMSTransporter -m upload \
+            -assetFile "$RUNNER_TEMP/export/App.ipa" \
+            -apiKey "$API_KEY_ID" \
+            -apiIssuer "$ISSUER_ID" \
+            -v eXtreme
 
       # ---------- 10. 完成提示 ----------
       - name: Done
