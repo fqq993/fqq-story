@@ -1,0 +1,11 @@
+{
+  "appId": "com.fqq.goodnightmoon",
+  "appName": "晚安月亮",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "ios": {
+    "contentInset": "always"
+  }
+}
