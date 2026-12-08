@@ -10,7 +10,12 @@ const State = {
   sleepRemaining: 0,      // 剩余秒数
   speed: 1.0,
   loopMode: 0,            // 0=列表循环; 1=单曲循环
-  filteredCat: '全部'
+  filteredCat: '全部',
+  poems: [],              // 古诗词数据
+  currentPoemIdx: -1,     // 当前查看的古诗
+  filteredGrade: 0,       // 0=全部年级
+  mode: 'story',          // story | poem
+  speaking: false         // 是否正在朗读古诗
 };
 
 // ---------- DOM ----------
@@ -21,7 +26,9 @@ const audio = $('audio');
 async function init() {
   createStars();
   await loadStories();
+  await loadPoems();
   renderStoryList();
+  renderPoemList();
   setFeatured(0);
   setupAudioEvents();
   setupControls();
@@ -51,6 +58,13 @@ async function loadStories() {
   const data = await resp.json();
   State.stories = data.stories;
   $('storyCount').textContent = State.stories.length + ' 个故事';
+}
+
+async function loadPoems() {
+  const resp = await fetch('stories/poems.json');
+  const data = await resp.json();
+  State.poems = data.poems;
+  $('poemCount').textContent = State.poems.length + ' 首古诗';
 }
 
 // ---------- 渲染列表 ----------
@@ -268,6 +282,108 @@ function cycleSpeed() {
   $('speedBtn').classList.toggle('active', State.speed !== 1.0);
 }
 
+// ---------- 古诗词模块 ----------
+function switchMode(mode) {
+  State.mode = mode;
+  document.querySelectorAll('#modeSwitch .mode-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.mode === mode);
+  });
+  $('storyView').classList.toggle('hidden', mode !== 'story');
+  $('poemView').classList.toggle('hidden', mode !== 'poem');
+  if (mode !== 'poem') stopSpeaking();
+}
+
+function renderPoemList() {
+  const list = $('poemList');
+  list.innerHTML = '';
+  const filtered = State.filteredGrade === 0
+    ? State.poems
+    : State.poems.filter(p => p.grade === State.filteredGrade);
+  filtered.forEach(p => {
+    const idx = State.poems.indexOf(p);
+    const card = document.createElement('div');
+    card.className = 'poem-card';
+    card.innerHTML = `
+      <div class="poem-cover" style="background:linear-gradient(135deg, ${p.color}, ${shadeColor(p.color,-25)})">${p.emoji}</div>
+      <div class="poem-card-meta">
+        <h4>${p.title}<span class="grade-dot">${p.grade}年级</span></h4>
+        <p>${p.dynasty} · ${p.author}</p>
+      </div>
+      <span class="poem-card-arrow">›</span>
+    `;
+    card.addEventListener('click', () => openPoemSheet(idx));
+    list.appendChild(card);
+  });
+}
+
+function openPoemSheet(idx) {
+  const p = State.poems[idx];
+  if (!p) return;
+  State.currentPoemIdx = idx;
+  $('poemTitle').textContent = p.title;
+  $('poemAuthor').textContent = p.dynasty + ' · ' + p.author;
+  $('poemGrade').textContent = p.grade + '年级必背';
+  $('poemVerses').innerHTML = p.lines.map(l => '<div class="poem-verse">' + l + '</div>').join('');
+  $('poemNotes').innerHTML = p.notes.map(n =>
+    '<div class="poem-note"><span class="poem-note-word">' + n.word +
+    '</span><span class="poem-note-meaning">' + n.meaning + '</span></div>'
+  ).join('');
+  $('poemTranslation').textContent = p.translation;
+  $('poemAnalysis').textContent = p.analysis;
+  $('poemScroll').scrollTop = 0;
+  resetSpeakBtn();
+  $('poemSheet').classList.add('open');
+}
+
+function closePoemSheet() {
+  stopSpeaking();
+  $('poemSheet').classList.remove('open');
+}
+
+function resetSpeakBtn() {
+  $('poemSpeak').classList.remove('speaking');
+  $('poemSpeakLabel').textContent = '听朗读';
+}
+
+function stopSpeaking() {
+  State.speaking = false;
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  resetSpeakBtn();
+}
+
+function speakPoem() {
+  const p = State.poems[State.currentPoemIdx];
+  if (!p) return;
+  if (State.speaking) { stopSpeaking(); return; }
+  if (!('speechSynthesis' in window)) {
+    $('poemSpeakLabel').textContent = '当前环境不支持朗读';
+    return;
+  }
+  // 朗读时暂停正在播放的故事
+  if (State.isPlaying) {
+    audio.pause();
+    State.isPlaying = false;
+    updatePlayerUI();
+    renderStoryList();
+  }
+  window.speechSynthesis.cancel();
+  const text = p.title + '。' + p.dynasty + '代，' + p.author + '。' + p.lines.join('');
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'zh-CN';
+  utter.rate = 0.78;
+  utter.onend = () => { if (State.speaking) resetSpeakBtn(); };
+  utter.onerror = () => {
+    if (State.speaking) {
+      resetSpeakBtn();
+      $('poemSpeakLabel').textContent = '朗读失败，请重试';
+    }
+  };
+  window.speechSynthesis.speak(utter);
+  State.speaking = true;
+  $('poemSpeak').classList.add('speaking');
+  $('poemSpeakLabel').textContent = '停止朗读';
+}
+
 // ---------- 控件绑定 ----------
 function setupControls() {
   // 分类标签
@@ -279,6 +395,23 @@ function setupControls() {
       renderStoryList();
     });
   });
+
+  // 故事/古诗模式切换
+  document.querySelectorAll('#modeSwitch .mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchMode(btn.dataset.mode));
+  });
+  // 古诗年级筛选
+  document.querySelectorAll('#poemTabs .tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('#poemTabs .tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      State.filteredGrade = Number(tab.dataset.grade);
+      renderPoemList();
+    });
+  });
+  $('poemClose').addEventListener('click', closePoemSheet);
+  $('poemBackdrop').addEventListener('click', closePoemSheet);
+  $('poemSpeak').addEventListener('click', speakPoem);
 
   $('featuredPlay').addEventListener('click', () => playStory(0, true));
   $('miniPlayBtn').addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
