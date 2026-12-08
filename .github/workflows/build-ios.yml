@@ -76,6 +76,53 @@ jobs:
           fi
           npx cap sync ios
 
+      # ---------- 6.5 开启后台音频（息屏播放） ----------
+      # WKWebView 默认息屏即暂停，需声明后台音频模式并把音频会话设为 playback
+      - name: Enable background audio
+        run: |
+          cd ios/App/App
+          python3 - <<'PY'
+          import plistlib
+
+          # 1) Info.plist 增加 UIBackgroundModes = audio
+          with open('Info.plist', 'rb') as f:
+              data = plistlib.load(f)
+          modes = data.get('UIBackgroundModes', [])
+          if 'audio' not in modes:
+              modes.append('audio')
+          data['UIBackgroundModes'] = modes
+          with open('Info.plist', 'wb') as f:
+              plistlib.dump(data, f)
+          print('UIBackgroundModes =', data['UIBackgroundModes'])
+
+          # 2) AppDelegate 注入 AVAudioSession 配置（息屏/静音键仍可播放）
+          p = 'AppDelegate.swift'
+          s = open(p, encoding='utf-8').read()
+          if 'AVAudioSession' not in s:
+              if 'import AVFoundation' not in s:
+                  s = s.replace('import UIKit', 'import UIKit\nimport AVFoundation', 1)
+              lines = [
+                  '',
+                  '        // 允许后台/息屏播放故事音频',
+                  '        let session = AVAudioSession.sharedInstance()',
+                  '        try? session.setCategory(.playback, mode: .default, options: [])',
+                  '        try? session.setActive(true)',
+                  '',
+              ]
+              inject = '\n'.join(lines)
+              marker = 'didFinishLaunchingWithOptions'
+              idx = s.find(marker)
+              brace = s.find('{', idx) if idx != -1 else -1
+              if brace != -1:
+                  s = s[:brace + 1] + inject + s[brace + 1:]
+                  open(p, 'w', encoding='utf-8').write(s)
+                  print('AVAudioSession 已注入 didFinishLaunchingWithOptions')
+              else:
+                  print('警告: 未找到 didFinishLaunchingWithOptions，跳过注入')
+          else:
+              print('AVAudioSession 已存在，跳过')
+          PY
+
       # ---------- 7. 设置 Bundle ID ----------
       - name: Set Bundle ID
         env:
