@@ -14,7 +14,21 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 TOKEN = os.environ.get('GH_TOKEN')
 if not TOKEN:
-    print('缺少 GH_TOKEN'); sys.exit(1)
+    # 没有环境变量时，从 git 凭据管理器读取（避免命令行里出现 token）
+    try:
+        cred = subprocess.run(
+            ['git', 'credential', 'fill'],
+            input='protocol=https\nhost=github.com\n\n',
+            capture_output=True, text=True, timeout=30).stdout
+        for line in cred.splitlines():
+            if line.startswith('password='):
+                TOKEN = line.split('=', 1)[1]
+                break
+    except Exception as e:
+        print('读取 git 凭据失败:', e)
+if not TOKEN:
+    print('缺少 GH_TOKEN，且无法从 git 凭据管理器读取'); sys.exit(1)
+print('凭据已就绪，长度 %d' % len(TOKEN))
 
 HEADERS = {
     'Authorization': 'Bearer ' + TOKEN,
@@ -52,7 +66,9 @@ def api(method, path, payload=None, retries=5):
 
 
 def git(*args):
-    return subprocess.check_output(['git'] + list(args), cwd=ROOT).decode('utf-8').strip()
+    # core.quotepath=false 防止中文路径被转义成 "\344\270\212..." 导致误判为删除
+    return subprocess.check_output(
+        ['git', '-c', 'core.quotepath=false'] + list(args), cwd=ROOT).decode('utf-8').strip()
 
 
 def main():
