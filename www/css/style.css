@@ -1,4 +1,4 @@
-/* ============ 晚安月亮 · 睡前故事 ============ */
+/* ============ 心心的睡前故事书 ============ */
 :root {
   --bg-deep: #12132e;
   --bg-mid: #1e2048;
@@ -58,7 +58,7 @@ body {
 }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand-moon { font-size: 38px; filter: drop-shadow(0 0 12px rgba(245,200,107,0.4)); }
-.brand h1 { font-size: 22px; font-weight: 700; letter-spacing: 1px; }
+.brand h1 { font-size: 22px; font-weight: 700; letter-spacing: 1px; white-space: nowrap; }
 .brand p { font-size: 11px; color: var(--text-sub); margin-top: 3px; letter-spacing: 0.5px; }
 .icon-btn {
   width: 42px; height: 42px; border-radius: 50%;

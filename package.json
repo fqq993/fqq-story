@@ -1,7 +1,7 @@
 {
   "name": "goodnight-moon",
   "version": "1.0.0",
-  "description": "晚安月亮 - 儿童睡前故事 iOS App",
+  "description": "心心的睡前故事书 - 儿童睡前故事 iOS App",
   "scripts": {
     "build:ios": "npx cap sync ios && npx cap open ios"
   },

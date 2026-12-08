@@ -1,4 +1,4 @@
-# 晚安月亮 · 睡前故事 iOS App
+# 心心的睡前故事书 · iOS App
 
 一套完整可上架的 iOS 睡前故事 App 原型。基于 Capacitor（网页技术打包成原生 iOS App），一个人就能完成开发和上架。
 
@@ -77,8 +77,8 @@ npx cap open ios      # 用 Xcode 打开项目
 
 ### 第 4 步：App Store Connect 创建 App
 1. 打开 [appstoreconnect.apple.com](https://appstoreconnect.apple.com) → 我的 App → + → 新建 App
-2. 填写：平台 iOS、名称（如"晚安月亮 睡前故事"，需全商店唯一）、语言、Bundle ID（与 Xcode 一致）、SKU
-3. 注意：名称若被占用，加点前缀，如"晚安月亮-哄睡故事"
+2. 填写：平台 iOS、名称（如"心心的睡前故事书"，需全商店唯一）、语言、Bundle ID（与 Xcode 一致）、SKU
+3. 注意：名称若被占用，加点前缀，如"心心的睡前故事书-哄睡"
 
 ### 第 5 步：打包上传
 1. Xcode 顶部设备选 `Any iOS Device`
@@ -117,7 +117,7 @@ npx cap open ios      # 用 Xcode 打开项目
 ## 🔒 隐私政策模板（托管后把链接填到 App Store Connect）
 
 ```
-晚安月亮 隐私政策
+心心的睡前故事书 隐私政策
 
 我们非常重视您的隐私。本应用承诺：
 

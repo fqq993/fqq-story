@@ -1,4 +1,4 @@
-/* ============ 晚安月亮 · 睡前故事 App 逻辑 ============ */
+/* ============ 心心的睡前故事书 App 逻辑 ============ */
 
 // ---------- 状态 ----------
 const State = {
@@ -321,7 +321,7 @@ function closeSleepSheet() { $('sleepSheet').classList.remove('open'); }
 function setupMediaSession() {
   if (!('mediaSession' in navigator)) return;
   navigator.mediaSession.metadata = new MediaMetadata({
-    title: '晚安月亮 · 睡前故事',
+    title: '心心的睡前故事书',
     artist: '陪你进入甜甜的梦乡'
   });
   navigator.mediaSession.setActionHandler('play', () => togglePlay());
