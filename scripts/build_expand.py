@@ -41,19 +41,37 @@ def main(from_audio=False):
     with open(os.path.join(ROOT, 'www/stories/stories_en.json'), encoding='utf-8') as f:
         en_old = json.load(f)['stories']
 
-    old_ids = {s['id'] for s in zh_old}
-    zh_new, en_new = [], []
+    new_ids = set()
     for cat, items in ZH_STORY.items():
         for s in items:
             assert s['category'] == cat, s['id']
-            assert s['id'] not in old_ids, '重复id: ' + s['id']
+            new_ids.add(s['id'])
+    # 幂等：剔除旧 JSON 中已存在的新条目（重跑安全）
+    zh_old = [s for s in zh_old if s['id'] not in new_ids]
+    en_old = [s for s in en_old if s['id'] not in new_ids]
+    assert len(zh_old) == len(en_old), '中英旧故事数量不一致'
+
+    audio_dir = os.path.join(ROOT, 'www', 'audio')
+    zh_new, en_new = [], []
+    for cat, items in ZH_STORY.items():
+        for s in items:
             s = dict(s)
-            s['duration'] = zh_duration(s['text'])
+            zh_mp3 = os.path.join(audio_dir, '%s.mp3' % s['id'])
+            if from_audio and os.path.exists(zh_mp3):
+                mins = max(2, round(os.path.getsize(zh_mp3) / 4000 / 60))
+                s['duration'] = '约%d分钟' % mins
+            else:
+                s['duration'] = zh_duration(s['text'])
             zh_new.append(s)
     for cat, items in EN_STORY.items():
         for s in items:
             s = dict(s)
-            s['duration'] = en_duration(s['text'])
+            en_mp3 = os.path.join(audio_dir, 'en-%s.mp3' % s['id'])
+            if from_audio and os.path.exists(en_mp3):
+                mins = max(2, round(os.path.getsize(en_mp3) / 4000 / 60))
+                s['duration'] = 'about %d min' % mins
+            else:
+                s['duration'] = en_duration(s['text'])
             en_new.append(s)
 
     # 中英一一对应校验
@@ -75,12 +93,15 @@ def main(from_audio=False):
     with open(os.path.join(ROOT, 'www/stories/poems_en.json'), encoding='utf-8') as f:
         poems_en_old = json.load(f)['poems']
 
-    old_pid = {p['id'] for p in poems_old}
+    new_pid = {p['id'] for p in POEMS_NEW}
+    # 幂等：剔除旧 JSON 中已存在的新条目（重跑安全）
+    poems_old = [p for p in poems_old if p['id'] not in new_pid]
+    poems_en_old = [p for p in poems_en_old if p['id'] not in new_pid]
+    assert len(poems_old) == len(poems_en_old), '中英旧古诗数量不一致'
     poems_new_list, poems_en_new_list = [], []
     audio_dir = os.path.join(ROOT, 'www', 'audio')
 
     for p in POEMS_NEW:
-        assert p['id'] not in old_pid, '重复id: ' + p['id']
         p = dict(p)
         pid = p['id']
         # 中文讲解音频时长
