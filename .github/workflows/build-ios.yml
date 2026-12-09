@@ -76,6 +76,29 @@ jobs:
           fi
           npx cap sync ios
 
+      # ---------- 6.2 注入 Cordova 加载器（cordova-plugin-purchase 所需） ----------
+      # store.js 是 cordova.define 模块，必须由 cordova.js + cordova_plugins.js 加载
+      # Capacitor 6 不自动注入这些 <script>，需手动加到 HTML
+      - name: Inject Cordova loader for IAP
+        run: |
+          cd ios/App/App/public
+          for f in cordova.js cordova_plugins.js; do
+            if [ ! -f "$f" ]; then echo "错误: 找不到 $f"; exit 1; fi
+          done
+          python3 - <<'PY'
+          p = 'index.html'
+          s = open(p, encoding='utf-8').read()
+          if 'cordova.js' not in s:
+              # cordova.js 必须在所有插件脚本之前
+              s = s.replace('<script src="js/i18n.js"></script>',
+                            '<script src="cordova.js"></script>\n  <script src="cordova_plugins.js"></script>\n  <script src="js/i18n.js"></script>')
+              open(p, 'w', encoding='utf-8').write(s)
+              print('Cordova 加载器已注入')
+          else:
+              print('Cordova 加载器已存在')
+          PY
+          grep -n "cordova\|iap.js" index.html
+
       # ---------- 6.5 开启后台音频（息屏播放） ----------
       # WKWebView 默认息屏即暂停，需声明后台音频模式并把音频会话设为 playback
       - name: Enable background audio

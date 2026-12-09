@@ -18,7 +18,8 @@ const State = {
   mode: 'story',          // story | poem
   currentType: 'story',   // 当前播放类型: story | poem
   currentList: [],
-  currentPos: 0
+  currentPos: 0,
+  pendingPlay: null       // 解锁后要继续播放的 {type, pos, openPlayer}
 };
 
 // ---------- DOM ----------
@@ -84,7 +85,88 @@ async function init() {
   setupAudioEvents();
   setupControls();
   setupMediaSession();
+  IAP.init(onIapChange);
   if (location.hash === '#player') openPlayerSheet();
+}
+
+// ---------- 内购 / 付费墙 ----------
+function isLocked(type, item) {
+  if (typeof IAP === 'undefined' || IAP.isUnlocked()) return false;
+  const arr = type === 'poem' ? State.poems : State.stories;
+  return arr.indexOf(item) >= IAP.FREE_COUNT;
+}
+
+function onIapChange(unlocked) {
+  updateUnlockBadge();
+  renderStoryList();
+  renderPoemList();
+  updatePaywallUI();
+  if (unlocked && State.pendingPlay) {
+    const p = State.pendingPlay;
+    State.pendingPlay = null;
+    closePaywall();
+    setTimeout(() => playAt(p.type, p.pos, p.openPlayer), 120);
+  }
+}
+
+function updateUnlockBadge() {
+  const badge = $('unlockBadge');
+  if (!badge) return;
+  const unlocked = typeof IAP !== 'undefined' && IAP.isUnlocked();
+  badge.style.display = unlocked ? 'none' : '';
+  $('unlockBadgeLabel').textContent = t('unlockAll');
+}
+
+function updatePaywallUI() {
+  $('paywallTitle').textContent = t('paywallTitle');
+  $('paywallSubtitle').textContent = t('paywallSubtitle');
+  $('pwFeature1').textContent = t('pwFeature1');
+  $('pwFeature2').textContent = t('pwFeature2');
+  $('pwFeature3').textContent = t('pwFeature3');
+  $('paywallBuyLabel').textContent = t('paywallBuy',
+    typeof IAP !== 'undefined' ? IAP.priceLabel() : '¥1.80');
+  $('paywallRestoreLabel').textContent = t('paywallRestore');
+  $('paywallNote').textContent = t('paywallNote');
+}
+
+function openPaywall() {
+  updatePaywallUI();
+  $('paywallStatus').textContent = '';
+  $('paywallSheet').classList.add('open');
+}
+function closePaywall() { $('paywallSheet').classList.remove('open'); }
+
+function setPaywallStatus(msg) { $('paywallStatus').textContent = msg; }
+
+function doPurchase() {
+  if (!IAP.isNative()) {
+    setPaywallStatus(t('paywallWeb'));
+    IAP.purchase();
+    return;
+  }
+  $('paywallBuyLabel').textContent = t('paywallBuying');
+  setPaywallStatus('');
+  IAP.purchase().then(() => {
+    // 等待 approved 事件解锁；若无响应给出提示
+    setTimeout(() => {
+      if (!IAP.isUnlocked()) {
+        $('paywallBuyLabel').textContent = t('paywallBuy', IAP.priceLabel());
+        setPaywallStatus(t('paywallFail'));
+      }
+    }, 5000);
+  }).catch(e => {
+    $('paywallBuyLabel').textContent = t('paywallBuy', IAP.priceLabel());
+    setPaywallStatus(e.message || t('paywallFail'));
+  });
+}
+
+function doRestore() {
+  setPaywallStatus('');
+  if (!IAP.isNative()) { IAP.restore(); setPaywallStatus(t('paywallRestored')); return; }
+  IAP.restore();
+  setTimeout(() => {
+    if (!IAP.isUnlocked()) setPaywallStatus(t('paywallNoPurchase'));
+  }, 4000);
 }
 
 function createStars() {
@@ -124,6 +206,8 @@ function applyStaticTexts() {
   $('sleepSheetDesc').textContent = t('sleepSheetDesc');
   $('speedLabel').textContent = State.speed === 1.0 ? t('speedNormal') : State.speed + 'x';
   applySleepLabels();
+  updateUnlockBadge();
+  updatePaywallUI();
 }
 
 function applySleepLabels() {
@@ -182,17 +266,20 @@ function renderStoryList() {
 
   filtered.forEach(story => {
     const idx = State.stories.indexOf(story);
+    const locked = isLocked('story', story);
     const card = document.createElement('div');
-    card.className = 'story-card' + (idx === State.currentIndex ? ' playing' : '');
+    card.className = 'story-card' + (idx === State.currentIndex ? ' playing' : '') + (locked ? ' locked' : '');
     card.dataset.idx = idx;
     const playingHint = (idx === State.currentIndex && State.isPlaying)
       ? '<div class="playing-bars"><i></i><i></i><i></i></div>'
-      : '<div class="story-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>';
+      : locked
+        ? '<div class="story-lock"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7v3H4v10h16V12h-1V9a7 7 0 0 0-7-7zm0 2a5 5 0 0 1 5 5v3H7V9a5 5 0 0 1 5-5z"/></svg></div>'
+        : '<div class="story-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>';
     card.innerHTML = `
-      <div class="story-cover" style="background:linear-gradient(135deg, ${story.color}, ${shadeColor(story.color,-25)})">${story.emoji}</div>
+      <div class="story-cover" style="background:linear-gradient(135deg, ${story.color}, ${shadeColor(story.color,-25)})">${story.emoji}${locked ? '<span class="cover-lock">🔒</span>' : ''}</div>
       <div class="story-meta">
         <h4>${story.title}</h4>
-        <p>${catLabel(story.category)} · ${story.duration}</p>
+        <p>${catLabel(story.category)} · ${story.duration}${locked ? ' · ' + t('lockedHint') : ''}</p>
       </div>
       ${playingHint}
     `;
@@ -243,10 +330,17 @@ function playAt(type, pos, openPlayer = false) {
   const list = getPlayList(type);
   if (!list.length) return;
   pos = (pos + list.length) % list.length;
+  const item = list[pos];
+  // 付费墙：锁定内容需先解锁
+  if (isLocked(type, item)) {
+    State.pendingPlay = { type, pos, openPlayer };
+    openPaywall();
+    return;
+  }
+  State.pendingPlay = null;
   State.currentType = type;
   State.currentList = list;
   State.currentPos = pos;
-  const item = list[pos];
   if (type === 'poem') State.currentPoemIdx = State.poems.indexOf(item);
 
   audio.src = audioPath(type, item);
@@ -435,19 +529,22 @@ function renderPoemList() {
     : State.poems.filter(p => p.grade === State.filteredGrade);
   filtered.forEach((p, pos) => {
     const idx = State.poems.indexOf(p);
+    const locked = isLocked('poem', p);
     const isCurrent = State.currentType === 'poem' && State.currentPos === pos;
     const card = document.createElement('div');
-    card.className = 'poem-card' + (isCurrent && State.isPlaying ? ' playing' : '');
+    card.className = 'poem-card' + (isCurrent && State.isPlaying ? ' playing' : '') + (locked ? ' locked' : '');
     card.innerHTML = `
-      <div class="poem-cover" style="background:linear-gradient(135deg, ${p.color}, ${shadeColor(p.color,-25)})">${p.emoji}</div>
+      <div class="poem-cover" style="background:linear-gradient(135deg, ${p.color}, ${shadeColor(p.color,-25)})">${p.emoji}${locked ? '<span class="cover-lock">🔒</span>' : ''}</div>
       <div class="poem-card-meta" data-act="play">
         <h4>${p.title}<span class="grade-dot">${t('gradeDot', p.grade)}</span></h4>
-        <p>${t('poemMeta', p)}</p>
+        <p>${t('poemMeta', p)}${locked ? ' · ' + t('lockedHint') : ''}</p>
       </div>
       <button class="poem-detail-btn" data-act="detail" aria-label="Notes">${t('poemDetail')}</button>
-      <span class="poem-card-play">${(isCurrent && State.isPlaying)
-        ? '<div class="playing-bars"><i></i><i></i><i></i></div>'
-        : '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'}</span>
+      <span class="poem-card-play">${locked
+        ? '<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7v3H4v10h16V12h-1V9a7 7 0 0 0-7-7zm0 2a5 5 0 0 1 5 5v3H7V9a5 5 0 0 1 5-5z"/></svg>'
+        : (isCurrent && State.isPlaying)
+          ? '<div class="playing-bars"><i></i><i></i><i></i></div>'
+          : '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>'}</span>
     `;
     card.querySelector('[data-act="play"]').addEventListener('click', (e) => {
       e.stopPropagation();
@@ -579,6 +676,15 @@ function setupControls() {
       closeSleepSheet();
     });
   });
+
+  // 内购 / 付费墙
+  $('unlockBadge').addEventListener('click', openPaywall);
+  $('paywallClose').addEventListener('click', closePaywall);
+  $('paywallSheet').addEventListener('click', (e) => {
+    if (e.target === $('paywallSheet')) closePaywall();
+  });
+  $('paywallBuy').addEventListener('click', doPurchase);
+  $('paywallRestore').addEventListener('click', doRestore);
 }
 
 function openSleepSheet() { $('sleepSheet').classList.add('open'); }

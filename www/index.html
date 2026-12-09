@@ -24,6 +24,10 @@
         </div>
       </div>
       <div class="topbar-actions">
+        <button class="unlock-badge" id="unlockBadge" aria-label="Unlock all">
+          <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7v3H4v10h16V12h-1V9a7 7 0 0 0-7-7zm0 2a5 5 0 0 1 5 5v3H7V9a5 5 0 0 1 5-5z"/></svg>
+          <span id="unlockBadgeLabel">解锁全部</span>
+        </button>
         <button class="lang-btn" id="langBtn" aria-label="Switch to English">EN</button>
         <button class="icon-btn" id="sleepBtnTop" aria-label="定时关闭">
           <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-5.4-5.4c0-1.67.76-3.16 1.94-4.14A8.98 8.98 0 0 0 12 3z"/></svg>
@@ -223,9 +227,35 @@
     </div>
   </div>
 
+  <!-- 解锁弹窗（非消耗型内购） -->
+  <div class="sheet-mask" id="paywallSheet">
+    <div class="sheet paywall-sheet">
+      <button class="sheet-close" id="paywallClose" aria-label="关闭">✕</button>
+      <div class="paywall-hero">
+        <div class="paywall-moon">🌙</div>
+        <h3 id="paywallTitle">解锁全部睡前故事</h3>
+        <p id="paywallSubtitle">让每个夜晚都有新故事陪伴</p>
+      </div>
+      <ul class="paywall-features" id="paywallFeatures">
+        <li><span>✨</span><span id="pwFeature1">免费试听 5 个故事 + 5 首古诗</span></li>
+        <li><span>📖</span><span id="pwFeature2">解锁全部 80 个故事与 27 首古诗</span></li>
+        <li><span>🔒</span><span id="pwFeature3">一次购买，永久解锁，后续更新免费</span></li>
+      </ul>
+      <button class="paywall-buy" id="paywallBuy">
+        <span id="paywallBuyLabel">立即解锁</span>
+      </button>
+      <button class="paywall-restore" id="paywallRestore">
+        <span id="paywallRestoreLabel">已购买？恢复购买</span>
+      </button>
+      <p class="paywall-note" id="paywallNote">通过 App Store 安全支付，一次购买永久使用</p>
+      <p class="paywall-status" id="paywallStatus"></p>
+    </div>
+  </div>
+
   <audio id="audio" preload="metadata"></audio>
 
   <script src="js/i18n.js"></script>
+  <script src="js/iap.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
