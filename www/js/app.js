@@ -115,6 +115,10 @@ function updateUnlockBadge() {
   const unlocked = typeof IAP !== 'undefined' && IAP.isUnlocked();
   badge.style.display = unlocked ? 'none' : '';
   $('unlockBadgeLabel').textContent = t('unlockAll');
+  // 顶栏空间有限: 徽章显示时隐藏定时按钮(全屏播放器里仍有定时入口), 并切换紧凑标题样式
+  document.body.classList.toggle('topbar-locked', !unlocked);
+  const sleepTop = $('sleepBtnTop');
+  if (sleepTop) sleepTop.style.display = unlocked ? '' : 'none';
 }
 
 function updatePaywallUI() {

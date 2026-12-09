@@ -53,17 +53,18 @@ body {
   50% { opacity: 0.9; transform: scale(1.25); }
 }
 
-/* 月亮 + 光晕 */
+/* 月亮 + 光晕（避开顶栏按钮，落在模式切换区右上方的空白处） */
 .sky-decor {
   position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
 }
 .decor-moon {
-  position: absolute; top: 6%; right: 8%;
-  width: 64px; height: 64px; border-radius: 50%;
+  position: absolute; top: 13.5%; right: 6%;
+  width: 52px; height: 52px; border-radius: 50%;
+  opacity: 0.9;
   background: radial-gradient(circle at 35% 35%, #fffdf2, #ffe9b0 55%, #f5cf85 100%);
   box-shadow:
-    0 0 30px 8px rgba(255,232,170,0.35),
-    0 0 90px 30px rgba(255,220,140,0.15);
+    0 0 14px 4px rgba(255,232,170,0.25),
+    0 0 34px 10px rgba(255,220,140,0.10);
   animation: moonFloat 7s ease-in-out infinite;
 }
 .decor-moon::after {
@@ -205,15 +206,16 @@ body {
 
 /* ============ 分类标签 ============ */
 .tabs {
-  display: flex; gap: 8px; margin-bottom: 20px;
-  overflow-x: auto; scrollbar-width: none;
+  display: flex; flex-wrap: wrap; gap: 8px;
+  justify-content: center;
+  margin-bottom: 20px;
   padding: 2px;
 }
 .tabs::-webkit-scrollbar { display: none; }
 .tab {
-  padding: 8px 18px; border-radius: 20px;
+  padding: 8px 15px; border-radius: 20px;
   background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.10);
-  color: var(--text-sub); font-size: 13px; white-space: nowrap; cursor: pointer;
+  color: var(--text-sub); font-size: 12.5px; white-space: nowrap; cursor: pointer;
   transition: all 0.25s;
   backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
 }
@@ -730,6 +732,11 @@ body {
 html[lang="en"] .brand h1 { white-space: normal; font-size: 18px; line-height: 1.15; letter-spacing: 0; }
 html[lang="en"] .brand p { font-size: 10px; }
 html[lang="en"] .mode-btn { font-size: 13px; }
+
+/* 未解锁(顶栏带"解锁全部"徽章)时的紧凑顶栏, 防止按钮被挤出屏幕 */
+body.topbar-locked .brand h1 { font-size: 16px; letter-spacing: 0.5px; }
+body.topbar-locked .brand-moon { font-size: 32px; }
+html[lang="en"] body.topbar-locked .brand h1 { font-size: 14px; }
 
 /* ============ 内购 / 付费墙 ============ */
 .unlock-badge {
