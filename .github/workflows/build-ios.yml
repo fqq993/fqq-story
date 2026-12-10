@@ -114,6 +114,8 @@ jobs:
           if 'audio' not in modes:
               modes.append('audio')
           data['UIBackgroundModes'] = modes
+          # 出口合规豁免声明：仅使用标准加密（HTTPS），无需上传合规文件
+          data['ITSAppUsesNonExemptEncryption'] = False
           with open('Info.plist', 'wb') as f:
               plistlib.dump(data, f)
           print('UIBackgroundModes =', data['UIBackgroundModes'])
