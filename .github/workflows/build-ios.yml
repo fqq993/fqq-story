@@ -190,16 +190,24 @@ jobs:
             clean archive
 
       - name: Export IPA
-        env:
-          EXPORT_PLIST: ${{ secrets.EXPORT_PLIST_BASE64 }}
         run: |
-          echo "$EXPORT_PLIST" | base64 --decode > /tmp/export.plist
+          cat > /tmp/export.plist <<'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store</string>
+            <key>teamID</key><string>79UA6ZFPV5</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>uploadSymbols</key><true/>
+          </dict>
+          </plist>
+          EOF
           cd ios/App
           xcodebuild -exportArchive \
             -archivePath $RUNNER_TEMP/App.xcarchive \
             -exportPath $RUNNER_TEMP/export \
-            -exportOptionsPlist /tmp/export.plist \
-            -allowProvisioningUpdates
+            -exportOptionsPlist /tmp/export.plist
 
       # ---------- 9. 上传到 App Store Connect ----------
       - name: Upload to App Store
