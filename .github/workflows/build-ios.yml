@@ -158,6 +158,27 @@ jobs:
           sed -i '' "s/PRODUCT_BUNDLE_IDENTIFIER = \"[^\"]*\"/PRODUCT_BUNDLE_IDENTIFIER = \"$BUNDLE_ID\"/g" \
             App.xcodeproj/project.pbxproj
 
+      # ---------- 7.5 配置手动签名（只改主工程，不动 Pods） ----------
+      - name: Configure manual signing
+        run: |
+          cd ios/App
+          python3 - <<'PY'
+          p = 'App.xcodeproj/project.pbxproj'
+          s = open(p, encoding='utf-8').read()
+          out = []
+          for line in s.split('\n'):
+              if 'CODE_SIGN_IDENTITY' in line and 'iPhone Developer' in line:
+                  indent = line[:len(line)-len(line.lstrip())]
+                  out.append(line.replace('"iPhone Developer"', '"Apple Distribution"'))
+                  out.append(indent + 'DEVELOPMENT_TEAM = 79UA6ZFPV5;')
+                  out.append(indent + 'PROVISIONING_PROFILE_SPECIFIER = "App Store Profile";')
+                  out.append(indent + 'CODE_SIGN_STYLE = Manual;')
+              else:
+                  out.append(line.replace('CODE_SIGN_STYLE = Automatic;', 'CODE_SIGN_STYLE = Manual;'))
+          open(p, 'w', encoding='utf-8').write('\n'.join(out))
+          print('Manual signing injected: Apple Distribution / 79UA6ZFPV5 / App Store Profile')
+          PY
+
       # ---------- 8. 归档并导出 IPA ----------
       - name: Archive app
         run: |
@@ -166,10 +187,6 @@ jobs:
             -scheme App \
             -configuration Release \
             -archivePath $RUNNER_TEMP/App.xcarchive \
-            DEVELOPMENT_TEAM=79UA6ZFPV5 \
-            CODE_SIGN_STYLE=Manual \
-            CODE_SIGN_IDENTITY="Apple Distribution" \
-            PROVISIONING_PROFILE_SPECIFIER="App Store Profile" \
             clean archive
 
       - name: Export IPA
