@@ -816,3 +816,8 @@ html[lang="en"] .paywall-hero h3 { font-size: 19px; }
     animation: none !important;
   }
 }
+
+/* ============ 小屏适配：装饰月亮避开顶部分段控件 ============ */
+@media (max-width: 600px) {
+  .decor-moon { display: none; }
+}
