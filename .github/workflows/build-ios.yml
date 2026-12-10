@@ -222,16 +222,19 @@ jobs:
           API_KEY_ID: ${{ secrets.API_KEY_ID }}
           ISSUER_ID: ${{ secrets.ISSUER_ID }}
         run: |
-          # 写入 API 密钥（Transporter 会在 ~/private_keys 下查找 AuthKey_<ID>.p8）
-          mkdir -p ~/private_keys
-          echo "$API_KEY_BASE64" | base64 --decode > ~/private_keys/AuthKey_${API_KEY_ID}.p8
-          # 新版 Xcode 已移除 iTMSTransporter，改用 Transporter.app 内置的上传器
-          brew install --cask transporter
-          /Applications/Transporter.app/Contents/itms/bin/iTMSTransporter -m upload \
-            -assetFile "$RUNNER_TEMP/export/App.ipa" \
-            -apiKey "$API_KEY_ID" \
-            -apiIssuer "$ISSUER_ID" \
-            -v eXtreme
+          # 还原 .p8 私钥，并生成 fastlane 的 App Store Connect API key JSON
+          echo "$API_KEY_BASE64" | base64 --decode > /tmp/AuthKey_${API_KEY_ID}.p8
+          python3 - <<PYEOF
+          import json
+          key = open('/tmp/AuthKey_${API_KEY_ID}.p8').read()
+          json.dump({'key_id': '${API_KEY_ID}', 'issuer_id': '${ISSUER_ID}', 'key': key},
+                    open('/tmp/api_key.json', 'w'))
+          PYEOF
+          # fastlane（macOS runner 自带）通过 App Store Connect API 上传 ipa
+          fastlane pilot upload \
+            --api_key_path /tmp/api_key.json \
+            --ipa "$RUNNER_TEMP/export/App.ipa" \
+            --skip_waiting_for_build_processing true
 
       # ---------- 10. 完成提示 ----------
       - name: Done
