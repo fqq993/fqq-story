@@ -179,7 +179,13 @@ jobs:
                   out.append(indent + 'CODE_SIGN_STYLE = Manual;')
               else:
                   out.append(line.replace('CODE_SIGN_STYLE = Automatic;', 'CODE_SIGN_STYLE = Manual;'))
-          open(p, 'w', encoding='utf-8').write('\n'.join(out))
+          # 构建号自动递增：用 GitHub 运行编号，保证每次上传都比上次大
+          import re, os
+          run_number = os.environ.get('GITHUB_RUN_NUMBER', '2')
+          s2 = '\n'.join(out)
+          s2, n = re.subn(r'CURRENT_PROJECT_VERSION = \d+;', f'CURRENT_PROJECT_VERSION = {run_number};', s2)
+          print(f'CURRENT_PROJECT_VERSION -> {run_number} (replaced {n} places)')
+          open(p, 'w', encoding='utf-8').write(s2)
           print('Manual signing injected: Apple Distribution / 79UA6ZFPV5 / App Store Profile')
           PY
 
