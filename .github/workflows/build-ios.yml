@@ -75,6 +75,8 @@ jobs:
             npx cap add ios
           fi
           npx cap sync ios
+          # 注入自定义 App 图标（替换 Capacitor 默认图标）
+          cp resources/icon.png ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png
 
       # ---------- 6.2 注入 Cordova 加载器（cordova-plugin-purchase 所需） ----------
       # store.js 是 cordova.define 模块，必须由 cordova.js + cordova_plugins.js 加载
