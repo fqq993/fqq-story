@@ -246,6 +246,15 @@ jobs:
             --ipa "$RUNNER_TEMP/export/App.ipa" \
             --skip_waiting_for_build_processing true
 
-      # ---------- 10. 完成提示 ----------
+      # ---------- 10. 保存 IPA 供侧载 ----------
+      - name: Save IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-sideload-ipa
+          path: ${{ runner.temp }}/export/App.ipa
+          if-no-files-found: warn
+          retention-days: 7
+
+      # ---------- 11. 完成提示 ----------
       - name: Done
         run: echo "构建上传完成！去 App Store Connect 查看构建版本"
